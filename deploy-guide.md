@@ -78,11 +78,13 @@ parag-tech-blogs/
 │   │   ├── blog/                  ← TECHNICAL POSTS GO HERE (.md / .mdx) — served at /blog/<slug>/
 │   │   │   ├── gcp-bills-post.md
 │   │   │   ├── markdown-style-guide.md
-│   │   │   └── using-mdx.mdx
+│   │   │   ├── sample-rag-society.md
+│   │   │   ├── using-mdx.mdx
+│   │   │   └── auth0-dotnet/      ← a series: index.md (series page) + one file per episode
 │   │   └── home/                  ← NON-TECHNICAL CONTENT GOES HERE — served at /home/<slug>/
 │   │       └── borrowed-wisdom.md
 │   │
-│   ├── content.config.ts          ← frontmatter schema for BOTH collections (title, description, pubDate, updatedDate, heroImage, draft)
+│   ├── content.config.ts          ← frontmatter schema for BOTH collections (title, description, pubDate, updatedDate, heroImage, draft; blog also has series)
 │   ├── consts.ts                  ← SITE_TITLE, SITE_DESCRIPTION, TECH_BLOG_TITLE
 │   ├── pages/
 │   │   ├── index.astro            ← the actual home page (non-technical landing page, lists `home` collection entries as cards)
@@ -102,6 +104,7 @@ parag-tech-blogs/
 **Rule of thumb:**
 
 - Writing a new technical post? → `src/content/blog/`, appears at `/blog/<slug>/`
+- Writing a series? → `src/content/blog/<series>/index.md` is the series page; each episode sits beside it with `series: '<series>'` and gets a link added to that page by hand. Images go in `src/assets/blog/<series>/`, and paths from these files need one more level (`../../../assets/...`)
 - Writing new non-technical content for the home page? → `src/content/home/`, appears at `/home/<slug>/` and auto-lists as a card on `/` — no page code to touch, same workflow as a blog post
 - Adding an image for either? → `src/assets/<collection>/<entry-name>/` and `import` it in the `.md`/`.mdx` frontmatter as `heroImage`, or import inline in `.mdx`
 - Changing site title/description or the Tech Blog label? → `src/consts.ts` (`SITE_TITLE`, `SITE_DESCRIPTION`, `TECH_BLOG_TITLE`)
@@ -155,6 +158,7 @@ heroImage: '../../assets/blog/gcp-bills/gcp-bills-hero.png'
 | `pubDate` | Yes | Coerced to a `Date` — most human-readable formats work (e.g. `'Jun 14 2026'`), but stay consistent |
 | `updatedDate` | No | Same format as `pubDate` |
 | `heroImage` | No | Relative path to an image under `src/assets/` — Astro optimizes it via `image()` |
+| `series` | No | Series folder name on an episode (e.g. `auth0-dotnet`). Hides it from the `/blog` listing (it stays in the RSS feed); link it from `src/content/blog/<series>/index.md` |
 | `draft` | No | `true` = excluded from the blog listing, RSS feed, and doesn't even get a page built at `/blog/<slug>/`. Defaults to `false` |
 
 To work on a post ahead of publishing, add `draft: true` to its frontmatter,

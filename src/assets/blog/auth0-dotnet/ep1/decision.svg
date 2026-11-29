@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-labelledby="t" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle">
+  <title id="t">How the API decides between 401, 403 and success</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <rect width="560" height="420" rx="16" fill="#f1f5f9"/>
+  <g fill="#ffffff" stroke="#334155" stroke-width="2">
+    <rect x="40" y="20" width="280" height="50" rx="10"/>
+    <rect x="40" y="120" width="280" height="76" rx="10"/>
+    <rect x="40" y="246" width="280" height="60" rx="10"/>
+  </g>
+  <rect x="40" y="356" width="280" height="46" rx="10" fill="#d7f0e7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="400" y="128" width="130" height="60" rx="10" fill="#fdecc8" stroke="#d97706" stroke-width="2"/>
+  <rect x="400" y="246" width="130" height="60" rx="10" fill="#fce4e1" stroke="#dc2626" stroke-width="2"/>
+  <g stroke="#334155" stroke-width="2" marker-end="url(#a)">
+    <path d="M180 70V120"/><path d="M180 196V246"/><path d="M180 306V356"/><path d="M320 158H400"/><path d="M320 276H400"/>
+  </g>
+  <g fill="#0f172a">
+    <text x="180" y="51">Request to a protected endpoint</text>
+    <text x="180" y="151" font-weight="700">Valid token?</text>
+    <text x="180" y="177" font-size="14">signature, iss, aud, exp</text>
+    <text x="180" y="272" font-weight="700">Has the permission?</text>
+    <text x="180" y="295" font-size="14">the "permissions" claim</text>
+    <text x="180" y="385" font-weight="700">Endpoint runs (2xx)</text>
+    <text x="465" y="164" font-weight="700">401</text>
+    <text x="465" y="282" font-weight="700">403</text>
+    <text x="360" y="149" font-size="14">no</text>
+    <text x="360" y="267" font-size="14">no</text>
+    <text x="198" y="226" font-size="14">yes</text>
+    <text x="198" y="336" font-size="14">yes</text>
+  </g>
+</svg>

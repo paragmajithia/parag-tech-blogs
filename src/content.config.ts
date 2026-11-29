@@ -15,6 +15,8 @@ const blog = defineCollection({
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
 			draft: z.boolean().optional().default(false),
+			// Set on episodes of a series: they are listed on the series page, not on /blog.
+			series: z.string().optional(),
 		}),
 });
 
