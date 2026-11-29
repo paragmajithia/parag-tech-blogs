@@ -7,22 +7,20 @@ heroImage: '../../../assets/blog/auth0-dotnet/ep1/hero.svg'
 draft: false
 ---
 
-<!-- Video: when ready, replace VIDEO_ID and delete this line and the closing line below.
-
 ## Video Walkthrough
 
+<!-- markdownlint-disable MD033 -->
 <iframe
   width="100%"
   height="450"
-  src="https://www.youtube.com/embed/VIDEO_ID"
-  title="AuthN vs AuthZ in .NET"
+  src="https://www.youtube.com/embed/Bzs8Bm1e1IM"
+  title="AuthN vs AuthZ in .NET with Auth0"
   frameborder="0"
   allowfullscreen>
 </iframe>
+<!-- markdownlint-enable MD033 -->
 
 ---
-
--->
 
 *Episode 1 of the [Auth0 + .NET series](/blog/auth0-dotnet/).*
 
