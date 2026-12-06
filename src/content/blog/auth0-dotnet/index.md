@@ -2,6 +2,7 @@
 title: 'Auth0 + .NET Series'
 description: 'Modern authentication and authorization with Auth0 and .NET, built on one sample app.'
 pubDate: 'Nov 29 2026'
+featured: true
 heroImage: '../../../assets/blog/auth0-dotnet/series-hero.svg'
 ---
 

@@ -2,6 +2,7 @@
 title: 'RAG Without the Mystery: A Society Documents Demo'
 description: 'Follow a question from a sample society PDF and spreadsheet through embeddings, Chroma retrieval, and a cited AI answer.'
 pubDate: 'Oct 3 2026'
+featured: true
 heroImage: '../../assets/blog/sample-rag/rag-hero.svg'
 ---
 

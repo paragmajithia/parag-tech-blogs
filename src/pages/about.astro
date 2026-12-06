@@ -1,11 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_PATH, TECH_BLOG_TITLE } from '../consts';
-// Headshot (from LinkedIn). To change it, replace src/assets/about.jpeg with a square photo.
-import Headshot from '../assets/about.jpeg';
+import Headshot from '../components/Headshot.astro';
 ---
 
 <!doctype html>
@@ -20,9 +18,7 @@ import Headshot from '../assets/about.jpeg';
 		<Header />
 		<main>
 			<section class="intro">
-				<div class="headshot">
-					<Image src={Headshot} width={400} height={400} alt="Portrait of Parag Majithia" />
-				</div>
+				<Headshot size={180} />
 				<div>
 					<h1>About</h1>
 					<p class="lead">
@@ -103,51 +99,8 @@ import Headshot from '../assets/about.jpeg';
 		font-size: 1.15em;
 		color: rgb(var(--gray-dark));
 	}
-	/* The photo is a three-quarter shot; zoom in to head and shoulders. */
-	.headshot {
-		flex: none;
-		width: 180px;
-		height: 180px;
-		border-radius: 50%;
-		overflow: hidden;
-		box-shadow: var(--box-shadow);
-	}
-	.headshot :global(img) {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transform: scale(1.67);
-		transform-origin: 75% 3%;
-		border-radius: 0;
-		box-shadow: none;
-	}
 	section h2 {
 		margin-bottom: 0.4em;
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75em;
-	}
-	.button {
-		display: inline-block;
-		padding: 0.4em 1.1em;
-		border: 2px solid var(--accent);
-		border-radius: 8px;
-		font-size: 0.9em;
-		text-decoration: none;
-	}
-	.button.primary {
-		background: var(--accent);
-		color: white;
-	}
-	.button.primary:hover {
-		background: var(--accent-dark);
-		border-color: var(--accent-dark);
-	}
-	.button:not(.primary):hover {
-		background: rgba(var(--gray-light), 60%);
 	}
 	@media (max-width: 720px) {
 		.intro {

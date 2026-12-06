@@ -1,0 +1,95 @@
+---
+// Light / dark switch. The theme itself is applied by the inline script in BaseHead;
+// this button flips it and remembers the choice in localStorage.
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch theme">
+	<!-- Moon: shown in light mode (click to go dark) -->
+	<svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+		<path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+	</svg>
+	<!-- Sun: shown in dark mode (click to go light) -->
+	<svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+		<circle cx="12" cy="12" r="4.5" fill="currentColor"></circle>
+		<g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+		</g>
+	</svg>
+</button>
+
+<style>
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: rgb(var(--black));
+		cursor: pointer;
+		transition: background 0.2s ease;
+	}
+	.theme-toggle:hover {
+		background: rgba(var(--gray-light), 80%);
+	}
+	.theme-toggle:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.icon-sun {
+		display: none;
+	}
+	:global(:root[data-theme='dark']) .icon-sun {
+		display: block;
+	}
+	:global(:root[data-theme='dark']) .icon-moon {
+		display: none;
+	}
+	@media (max-width: 720px) {
+		.theme-toggle svg {
+			width: 22px;
+			height: 22px;
+		}
+	}
+</style>
+
+<script>
+	const root = document.documentElement;
+
+	function label() {
+		const dark = root.getAttribute('data-theme') === 'dark';
+		document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
+			b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+		});
+	}
+
+	function apply(theme: 'light' | 'dark', save: boolean) {
+		root.setAttribute('data-theme', theme);
+		if (save) {
+			try {
+				localStorage.setItem('theme', theme);
+			} catch (e) {}
+		}
+		label();
+	}
+
+	document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+		b.addEventListener('click', () => {
+			apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+		});
+	});
+
+	// Follow the system setting live, until the visitor makes an explicit choice.
+	window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+		let saved: string | null = null;
+		try {
+			saved = localStorage.getItem('theme');
+		} catch (err) {}
+		if (saved !== 'light' && saved !== 'dark') apply(e.matches ? 'dark' : 'light', false);
+	});
+
+	label();
+</script>

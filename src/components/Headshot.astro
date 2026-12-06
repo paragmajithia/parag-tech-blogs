@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+// Headshot (from LinkedIn). To change it, replace src/assets/about.jpeg with a square photo.
+import headshot from '../assets/about.jpeg';
+
+interface Props {
+	size?: number;
+}
+const { size = 180 } = Astro.props;
+---
+
+<div class="headshot" style={`width:${size}px;height:${size}px`}>
+	<Image src={headshot} width={400} height={400} alt="Portrait of Parag Majithia" />
+</div>
+
+<style>
+	.headshot {
+		flex: none;
+		border-radius: 50%;
+		overflow: hidden;
+		box-shadow: var(--box-shadow);
+	}
+	/* The photo is a three-quarter shot; zoom in to head and shoulders. */
+	.headshot :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transform: scale(1.67);
+		transform-origin: 75% 3%;
+		border-radius: 0;
+		box-shadow: none;
+	}
+</style>

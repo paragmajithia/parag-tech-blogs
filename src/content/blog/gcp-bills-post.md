@@ -2,6 +2,7 @@
 title: 'Stop Surprise GCP Bills with an Automatic Billing Kill Switch'
 description: 'Cloud budgets tell you that you''re in trouble. A kill switch does something about it'
 pubDate: 'Jun 14 2026'
+featured: true
 heroImage: '../../assets/blog/gcp-bills/gcp-bills-hero.png'
 ---
 

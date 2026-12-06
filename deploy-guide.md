@@ -110,6 +110,9 @@ parag-tech-blogs/
 - Updating the downloadable resume? → replace `public/Parag-Majithia-Resume.pdf` (keep the filename; it's linked from the About page). It's the public copy, so leave the phone number off
 - Changing the About page? → `src/pages/about.astro`
 - Changing header/nav links? → `src/components/Header.astro`
+- Changing colours or the dark theme? → the variables at the top of `src/styles/global.css` (`:root` is light, `:root[data-theme='dark']` is dark). The theme is applied before first paint by the inline script in `src/components/BaseHead.astro` and switched by `src/components/ThemeToggle.astro`; it follows the visitor's system setting until they click the toggle, then remembers the choice
+- Changing the focus-area chips on the main page? → the `focus` list at the top of `src/pages/index.astro`
+- Changing the headshot? → replace `src/assets/about.jpeg` (square photo); it's cropped by `src/components/Headshot.astro`
 
 > Header nav links to **Tech Blog** (`/`, the main page; posts live under
 > `/blog/<slug>/`), **Beyond Work** (`/beyond-work`) and **About** (all
@@ -162,6 +165,7 @@ heroImage: '../../assets/blog/gcp-bills/gcp-bills-hero.png'
 | `updatedDate` | No | Same format as `pubDate` |
 | `heroImage` | No | Relative path to an image under `src/assets/` — Astro optimizes it via `image()` |
 | `series` | No | Series folder name on an episode (e.g. `auth0-dotnet`). Hides it from the `/blog` listing (it stays in the RSS feed); link it from `src/content/blog/<series>/index.md` |
+| `featured` | No | Blog only. `true` shows the post (or series page) in the **Featured** row on the main page (max 3 are shown). Defaults to `false` |
 | `draft` | No | `true` = excluded from the blog listing, RSS feed, and doesn't even get a page built at `/blog/<slug>/`. Defaults to `false` |
 
 To work on a post ahead of publishing, add `draft: true` to its frontmatter,

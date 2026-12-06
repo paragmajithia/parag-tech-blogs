@@ -17,6 +17,8 @@ const blog = defineCollection({
 			draft: z.boolean().optional().default(false),
 			// Set on episodes of a series: they are listed on the series page, not on /blog.
 			series: z.string().optional(),
+			// Shown in the "Featured" row on the main page (keep to about 3).
+			featured: z.boolean().optional().default(false),
 		}),
 });
 

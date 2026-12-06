@@ -32,6 +32,20 @@ const { title, description, image = FallbackImage } = Astro.props;
 />
 <meta name="generator" content={Astro.generator} />
 
+<!-- Apply the saved (or system) colour theme before first paint to avoid a flash -->
+<script is:inline>
+	(function () {
+		var t;
+		try {
+			t = localStorage.getItem('theme');
+		} catch (e) {}
+		if (t !== 'light' && t !== 'dark') {
+			t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		}
+		document.documentElement.setAttribute('data-theme', t);
+	})();
+</script>
+
 <Font cssVariable="--font-atkinson" preload />
 
 <!-- Canonical URL -->

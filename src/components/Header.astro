@@ -1,6 +1,7 @@
 ---
 import { BEYOND_WORK_TITLE, SITE_TITLE, TECH_BLOG_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 // Tech Blog lives at "/" and its posts under /blog/; Beyond Work entries under /home/.
 const path = Astro.url.pathname;
@@ -17,6 +18,7 @@ const beyondActive = path.startsWith('/beyond-work') || path.startsWith('/home')
 			<HeaderLink href="/about">About</HeaderLink>
 		</div>
 		<div class="social-links">
+			<ThemeToggle />
 			<!-- 
 			<a href="https://m.webtoo.ls/@astro" target="_blank">
 				<span class="sr-only">Follow Astro on Mastodon</span>
@@ -61,8 +63,9 @@ const beyondActive = path.startsWith('/beyond-work') || path.startsWith('/home')
 	header {
 		margin: 0;
 		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+		background: rgb(var(--bg));
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 6%);
+		border-bottom: 1px solid rgba(var(--gray-light), 60%);
 	}
 	h2 {
 		margin: 0;
@@ -80,7 +83,7 @@ const beyondActive = path.startsWith('/beyond-work') || path.startsWith('/home')
 	}
 	nav a {
 		padding: 1em 0.5em;
-		color: var(--black);
+		color: rgb(var(--black));
 		border-bottom: 4px solid transparent;
 		text-decoration: none;
 	}
@@ -91,6 +94,10 @@ const beyondActive = path.startsWith('/beyond-work') || path.startsWith('/home')
 	.social-links,
 	.social-links a {
 		display: flex;
+		align-items: center;
+	}
+	.social-links {
+		gap: 0.25em;
 	}
 	@media (max-width: 720px) {
 		/* Keep title, links and social icons on tidy rows instead of wrapping unevenly. */
