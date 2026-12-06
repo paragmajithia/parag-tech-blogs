@@ -75,7 +75,7 @@ parag-tech-blogs/
 │
 ├── src/
 │   ├── content/
-│   │   ├── blog/                  ← TECHNICAL POSTS GO HERE (.md / .mdx) — served at /blog/<slug>/
+│   │   ├── blog/                  ← TECHNICAL POSTS GO HERE (.md / .mdx) — served at /blog/<slug>/, listed on the main page (/)
 │   │   │   ├── gcp-bills-post.md
 │   │   │   ├── why-i-started-writing.md
 │   │   │   ├── sample-rag-society.md
@@ -83,19 +83,21 @@ parag-tech-blogs/
 │   │   └── home/                  ← NON-TECHNICAL CONTENT GOES HERE — served at /home/<slug>/
 │   │       └── borrowed-wisdom.md
 │   │
-│   ├── content.config.ts          ← frontmatter schema for BOTH collections (title, description, pubDate, updatedDate, heroImage, draft; blog also has series)
+│   ├── content.config.ts          ← frontmatter schema for BOTH collections (title, description, pubDate, updatedDate, heroImage, draft; blog also has series and featured)
 │   ├── consts.ts                  ← SITE_TITLE, SITE_DESCRIPTION, TECH_BLOG_TITLE, BEYOND_WORK_TITLE, contact email / LinkedIn / GitHub / resume path
 │   ├── pages/
-│   │   ├── index.astro            ← the main page, "/": short intro + technical post listing (Tech Blog)
+│   │   ├── index.astro            ← the main page, "/": intro with headshot and buttons, focus-area chips, Featured row, and the post list (Tech Blog)
 │   │   ├── beyond-work.astro      ← the "Beyond Work" tab: non-technical page, lists `home` collection entries as cards
-│   │   ├── about.astro             ← the About page content lives here (not an external link)
+│   │   ├── about.astro            ← the About page: story, resume download, contact buttons
 │   │   ├── blog/[...slug].astro   ← individual technical post route
 │   │   ├── home/[...slug].astro   ← individual non-technical entry route
 │   │   └── rss.xml.js             ← RSS feed (technical posts only)
-│   ├── components/                ← Header.astro, Footer.astro, etc.
-│   └── assets/                    ← images imported into content (e.g. src/assets/blog/..., src/assets/home/...)
+│   ├── components/                ← Header, Footer, BaseHead (meta tags + theme script), ThemeToggle, Headshot, etc.
+│   ├── styles/global.css          ← colours (light + dark variables), typography, shared buttons
+│   └── assets/                    ← images imported into content (e.g. src/assets/blog/..., src/assets/home/..., about.jpeg headshot)
 │
-├── public/                        ← static files served as-is, unprocessed (favicon, downloadable PDFs, etc.)
+├── public/                        ← static files served as-is, unprocessed (favicon, resume PDF, og-image.png, downloadable PDFs, etc.)
+├── scripts/og-image/              ← source + render script for public/og-image.png (the link-preview image)
 ├── astro.config.mjs                ← site config, integrations (mdx, sitemap)
 └── package.json
 ```
@@ -112,14 +114,15 @@ parag-tech-blogs/
 - Changing header/nav links? → `src/components/Header.astro`
 - Changing colours or the dark theme? → the variables at the top of `src/styles/global.css` (`:root` is light, `:root[data-theme='dark']` is dark). The theme is applied before first paint by the inline script in `src/components/BaseHead.astro` and switched by `src/components/ThemeToggle.astro`; it follows the visitor's system setting until they click the toggle, then remembers the choice
 - Changing the focus-area chips on the main page? → the `focus` list at the top of `src/pages/index.astro`
-- Changing the headshot? → replace `src/assets/about.jpeg` (square photo); it's cropped by `src/components/Headshot.astro`
+- Changing the headshot? → replace `src/assets/about.jpeg` (square photo); it's cropped by `src/components/Headshot.astro`. Then re-run the link-preview render below, since that image includes the photo
+- Changing the link-preview image (what LinkedIn / WhatsApp / Slack show for any page)? → edit `scripts/og-image/index.html`, then run `powershell -File scripts/og-image/render.ps1` (needs Edge or Chrome) to rewrite `public/og-image.png`, and commit it. Every page uses this one image
 
 > Header nav links to **Tech Blog** (`/`, the main page; posts live under
 > `/blog/<slug>/`), **Beyond Work** (`/beyond-work`) and **About** (all
-> internal pages), plus GitHub/LinkedIn icons. `/blog` redirects to `/` and
-> old slugs can be redirected in `astro.config.mjs` (`redirects`). There is no separate "GCP
-> Labs" nav link — GCP content lives as regular posts in the Tech Blog
-> instead.
+> internal pages), plus the light/dark toggle and GitHub/LinkedIn icons.
+> `/blog` redirects to `/`, and old slugs can be redirected in
+> `astro.config.mjs` (`redirects`). There is no separate "GCP Labs" nav link —
+> GCP content lives as regular posts in the Tech Blog instead.
 
 ### `public/` vs `src/assets/` — which one?
 
@@ -133,7 +136,8 @@ that never changes between builds** — because it's downloaded/shared/bookmarke
 directly rather than only ever linked to from within a page. Concretely:
 
 - `favicon.svg`, `favicon.ico` — referenced by exact path in `<head>`
-- `Parag-Majithia-Resume.pdf` — the public resume download linked from About
+- `Parag-Majithia-Resume.pdf` — the public resume download linked from About and the main page
+- `og-image.png` — the 1200×630 link-preview image referenced by every page's Open Graph tags (generated, see above)
 - `public/home/<entry-name>/download.pdf` — e.g. the "Borrowed Wisdom" PDF at
   `public/home/borrowed-wisdom/download.pdf` → stable link
   `paragmajithia.com/home/borrowed-wisdom/download.pdf`. It's organized under
@@ -164,9 +168,9 @@ heroImage: '../../assets/blog/gcp-bills/gcp-bills-hero.png'
 | `pubDate` | Yes | Coerced to a `Date` — most human-readable formats work (e.g. `'Jun 14 2026'`), but stay consistent |
 | `updatedDate` | No | Same format as `pubDate` |
 | `heroImage` | No | Relative path to an image under `src/assets/` — Astro optimizes it via `image()` |
-| `series` | No | Series folder name on an episode (e.g. `auth0-dotnet`). Hides it from the `/blog` listing (it stays in the RSS feed); link it from `src/content/blog/<series>/index.md` |
+| `series` | No | Series folder name on an episode (e.g. `auth0-dotnet`). Hides it from the main-page post list (it stays in the RSS feed); link it from `src/content/blog/<series>/index.md` |
 | `featured` | No | Blog only. `true` shows the post (or series page) in the **Featured** row on the main page (max 3 are shown). Defaults to `false` |
-| `draft` | No | `true` = excluded from the blog listing, RSS feed, and doesn't even get a page built at `/blog/<slug>/`. Defaults to `false` |
+| `draft` | No | `true` = excluded from the post list, RSS feed, and doesn't even get a page built at `/blog/<slug>/`. Defaults to `false` |
 
 To work on a post ahead of publishing, add `draft: true` to its frontmatter,
 push whenever you like (nothing appears live), then flip it to `false` (or
@@ -191,7 +195,7 @@ body, as done in `gcp-bills-post.md`.
 
 # 4. Preview locally
 npm run dev
-# open http://localhost:4321/blog
+# open http://localhost:4321/  (posts are at /blog/<slug>/)
 
 # 5. Ship it
 git add .
@@ -258,6 +262,8 @@ Two things worth knowing beyond that table:
 | Post not appearing after push | Push didn't land on `main`, or Cloudflare build failed | Check GitHub Actions/commit landed on `main`, then check Cloudflare deployment log |
 | Site not loading on `paragmajithia.com` | DNS/nameserver issue | Confirm Namecheap nameservers still point to Cloudflare; check custom domain status in Pages project |
 | `npm run dev` fails locally | Node version too old | Needs Node `>=22.12.0` |
+| LinkedIn / WhatsApp still shows an old or missing link preview | They cache previews for days | Paste the URL into LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/) to force a refresh; check `og:image` points to `https://paragmajithia.com/og-image.png` |
+| Dark mode looks wrong on a new page | A hard-coded colour instead of a theme variable | Use `rgb(var(--black))`, `var(--accent)` etc. from `global.css`, never `white` / `#fff` / hex values |
 
 ---
 

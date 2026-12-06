@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png (the link preview used by LinkedIn, WhatsApp, Slack, etc.).
+  Regenerate with scripts/og-image/render.ps1, which screenshots this page at 1200x630.
+  Uses the site's own font and headshot, so no extra assets are needed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+	@font-face {
+		font-family: 'Atkinson';
+		src: url('../../src/assets/fonts/atkinson-regular.woff') format('woff');
+		font-weight: 400;
+	}
+	@font-face {
+		font-family: 'Atkinson';
+		src: url('../../src/assets/fonts/atkinson-bold.woff') format('woff');
+		font-weight: 700;
+	}
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	html, body { width: 1200px; height: 630px; overflow: hidden; }
+	body {
+		font-family: 'Atkinson', 'Segoe UI', sans-serif;
+		color: #f4f6fb;
+		background:
+			radial-gradient(900px 500px at 88% 12%, rgba(94, 234, 212, 0.20), transparent 60%),
+			radial-gradient(700px 420px at 0% 100%, rgba(94, 234, 212, 0.10), transparent 60%),
+			linear-gradient(135deg, #0b1020 0%, #111a2e 100%);
+		position: relative;
+	}
+	.bar {
+		position: absolute;
+		left: 0; top: 0; bottom: 0;
+		width: 14px;
+		background: #5eead4;
+	}
+	.text {
+		position: absolute;
+		left: 90px; top: 0; bottom: 0;
+		width: 640px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+	h1 {
+		font-size: 92px;
+		line-height: 1.02;
+		font-weight: 700;
+		letter-spacing: -1px;
+		margin-bottom: 26px;
+	}
+	.role {
+		font-size: 38px;
+		line-height: 1.25;
+		font-weight: 700;
+		color: #5eead4;
+		margin-bottom: 28px;
+	}
+	.stack {
+		font-size: 29px;
+		line-height: 1.4;
+		color: #c3cce0;
+	}
+	.url {
+		position: absolute;
+		left: 90px; bottom: 52px;
+		font-size: 28px;
+		font-weight: 700;
+		color: #5eead4;
+	}
+	.photo {
+		position: absolute;
+		right: 90px; top: 50%;
+		width: 360px; height: 360px;
+		margin-top: -180px;
+		border-radius: 50%;
+		overflow: hidden;
+		border: 8px solid #5eead4;
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+	}
+	.photo img {
+		width: 100%; height: 100%;
+		object-fit: cover;
+		display: block;
+		transform: scale(1.67);
+		transform-origin: 75% 3%;
+	}
+</style>
+</head>
+<body>
+	<div class="bar"></div>
+	<div class="text">
+		<h1>Parag Majithia</h1>
+		<div class="role">Engineering leader &amp; hands-on solution architect</div>
+		<div class="stack">.NET &middot; GCP &middot; Identity &middot; Agentic AI</div>
+	</div>
+	<div class="url">paragmajithia.com</div>
+	<div class="photo"><img src="../../src/assets/about.jpeg" alt="" /></div>
+</body>
+</html>
