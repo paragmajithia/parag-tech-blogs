@@ -1,28 +1,158 @@
 ---
-import AboutHeroImage from '../assets/about.jpeg';
-import Layout from '../layouts/BlogPost.astro';
+import { Image } from 'astro:assets';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_PATH, TECH_BLOG_TITLE } from '../consts';
+// Headshot (from LinkedIn). To change it, replace src/assets/about.jpeg with a square photo.
+import Headshot from '../assets/about.jpeg';
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('June 2026')}
-	heroImage={AboutHeroImage}
->
-	<p>
-		I'm Parag Majithia, a software engineer and enterprise architect with 22 years of IT experience. 
-		I've worked across companies including MSCI, Viacom18/JioCinema, JP Morgan, Nomura, and Trafigura,
-		building systems across fintech, media, and enterprise domains.
-	</p>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="About Parag Majithia"
+			description="Engineering leader and hands-on solution architect with two decades of experience in financial services, commodities trading and media streaming. Writing about .NET, GCP, identity and agentic AI."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<div class="headshot">
+					<Image src={Headshot} width={400} height={400} alt="Portrait of Parag Majithia" />
+				</div>
+				<div>
+					<h1>About</h1>
+					<p class="lead">
+						I'm Parag Majithia, an engineering leader and hands-on solution architect based in Mumbai.
+						I've spent more than two decades building platforms for financial services, commodities
+						trading and media streaming, and I still like staying close to the code.
+					</p>
+				</div>
+			</section>
 
-	<p>
-		Currently focused on conversational AI, GCP architecture and writing about 
-		real-world lessons, architectural decisions, and war stories from the field.
-	</p>
+			<section>
+				<h2>What I work on</h2>
+				<p>
+					Multi-tenant, event-driven and high-traffic systems: API design, data and messaging layers,
+					identity and entitlements, caching, performance and resilience. My day-to-day stack is C#/.NET
+					and GCP, with Python for AI work.
+				</p>
+				<p>
+					I'm especially interested in agentic AI in production: agent orchestration, the Model Context
+					Protocol, evaluation and observability, and how authentication and access control change when
+					the client is an agent. I also care about how teams adopt AI-assisted engineering well.
+				</p>
+			</section>
 
-	<p>
-		👉 <a href="https://paragmajithia.github.io" target="_blank">View my full profile and resume</a>
-	</p>
+			<section>
+				<h2>How I work</h2>
+				<p>
+					I design systems and the integrations between them, own delivery, set design and code review
+					standards, mentor, and hire. I've done this alongside QA and SRE teams at every stage, from
+					first sketch to production.
+				</p>
+				<p class="orgs">
+					Along the way: MSCI, Viacom18 (JioCinema), Trafigura, Network18 (Moneycontrol), J.P. Morgan,
+					Dion Global Solutions, Nomura and Sapient.
+				</p>
+			</section>
 
+			<section>
+				<h2>Why this blog</h2>
+				<p>
+					I write to learn in public: real-world lessons, architectural decisions and war stories from
+					the field, on GCP, .NET, identity and conversational AI. Start with the
+					<a href="/">{TECH_BLOG_TITLE}</a>.
+				</p>
+			</section>
 
-</Layout>
+			<section>
+				<h2>Get in touch</h2>
+				<p>
+					I'm happy to talk about engineering leadership, architecture and agentic AI.
+				</p>
+				<div class="actions">
+					<a class="button primary" href={RESUME_PATH} download>Download resume (PDF)</a>
+					<a class="button" href={`mailto:${CONTACT_EMAIL}`}>Email</a>
+					<a class="button" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn</a>
+					<a class="button" href={GITHUB_URL} target="_blank" rel="noopener">GitHub</a>
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.intro {
+		display: flex;
+		align-items: center;
+		gap: 2em;
+		margin-bottom: 2em;
+		padding-bottom: 2em;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	.intro h1 {
+		margin: 0 0 0.4em 0;
+	}
+	.lead {
+		margin: 0;
+		font-size: 1.15em;
+		color: rgb(var(--gray-dark));
+	}
+	/* The photo is a three-quarter shot; zoom in to head and shoulders. */
+	.headshot {
+		flex: none;
+		width: 180px;
+		height: 180px;
+		border-radius: 50%;
+		overflow: hidden;
+		box-shadow: var(--box-shadow);
+	}
+	.headshot :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transform: scale(1.67);
+		transform-origin: 75% 3%;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	section h2 {
+		margin-bottom: 0.4em;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75em;
+	}
+	.button {
+		display: inline-block;
+		padding: 0.4em 1.1em;
+		border: 2px solid var(--accent);
+		border-radius: 8px;
+		font-size: 0.9em;
+		text-decoration: none;
+	}
+	.button.primary {
+		background: var(--accent);
+		color: white;
+	}
+	.button.primary:hover {
+		background: var(--accent-dark);
+		border-color: var(--accent-dark);
+	}
+	.button:not(.primary):hover {
+		background: rgba(var(--gray-light), 60%);
+	}
+	@media (max-width: 720px) {
+		.intro {
+			flex-direction: column;
+			text-align: center;
+		}
+	}
+</style>

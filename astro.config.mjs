@@ -8,6 +8,12 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	site: 'https://paragmajithia.com',
 	integrations: [mdx(), sitemap()],
+	// Tech Blog is now the site's main page (/). Keep old links alive, including
+	// the /blog URL printed on the resume and the post's previous template-style slug.
+	redirects: {
+		'/blog': '/',
+		'/blog/markdown-style-guide': '/blog/why-i-started-writing',
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),

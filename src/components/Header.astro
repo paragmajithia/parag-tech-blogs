@@ -1,14 +1,19 @@
 ---
-import { SITE_TITLE, TECH_BLOG_TITLE } from '../consts';
+import { BEYOND_WORK_TITLE, SITE_TITLE, TECH_BLOG_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
+
+// Tech Blog lives at "/" and its posts under /blog/; Beyond Work entries under /home/.
+const path = Astro.url.pathname;
+const techActive = path === '/' || path.startsWith('/blog');
+const beyondActive = path.startsWith('/beyond-work') || path.startsWith('/home');
 ---
 
 <header>
 	<nav>
 		<h2><a href="/">{SITE_TITLE}</a></h2>
 		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">{TECH_BLOG_TITLE}</HeaderLink>
+			<HeaderLink href="/" class={techActive ? 'active' : ''}>{TECH_BLOG_TITLE}</HeaderLink>
+			<HeaderLink href="/beyond-work" class={beyondActive ? 'active' : ''}>{BEYOND_WORK_TITLE}</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
 		</div>
 		<div class="social-links">
@@ -88,8 +93,27 @@ import HeaderLink from './HeaderLink.astro';
 		display: flex;
 	}
 	@media (max-width: 720px) {
+		/* Keep title, links and social icons on tidy rows instead of wrapping unevenly. */
+		nav {
+			flex-wrap: wrap;
+			justify-content: center;
+			padding-top: 0.5em;
+		}
+		h2 {
+			width: 100%;
+			text-align: center;
+		}
+		nav a {
+			padding: 0.4em 0.6em;
+		}
 		.social-links {
-			display: none;
+			width: 100%;
+			justify-content: center;
+			gap: 0.5em;
+		}
+		.social-links svg {
+			width: 24px;
+			height: 24px;
 		}
 	}
 </style>
