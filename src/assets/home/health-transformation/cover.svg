@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" font-family="Arial, Helvetica, sans-serif">
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0%" stop-color="#eef1f8" />
+			<stop offset="100%" stop-color="#ffffff" />
+		</linearGradient>
+	</defs>
+
+	<rect x="0" y="0" width="680" height="340" rx="16" fill="url(#bg)" />
+
+	<text x="40" y="62" font-size="38" font-weight="bold" fill="#000d8a">My Health: Oct → Dec 2026</text>
+
+	<!-- One row per result: label, before, arrow, after -->
+	<g font-size="30" fill="#151219">
+		<text x="40" y="140">Weight (kg)</text>
+		<text x="40" y="215">Triglycerides</text>
+		<text x="40" y="290">Fasting sugar</text>
+	</g>
+	<g font-size="34" text-anchor="end" fill="#60739f">
+		<text x="426" y="141">89.5</text>
+		<text x="426" y="216">352.5</text>
+		<text x="426" y="291">149.7</text>
+	</g>
+	<g font-size="32" text-anchor="middle" fill="#60739f">
+		<text x="470" y="139">→</text>
+		<text x="470" y="214">→</text>
+		<text x="470" y="289">→</text>
+	</g>
+	<g font-size="42" font-weight="bold" text-anchor="end" fill="#1b7f4b">
+		<text x="640" y="143">81.5</text>
+		<text x="640" y="218">116.1</text>
+		<text x="640" y="293">93</text>
+	</g>
+	<g stroke="#60739f" stroke-opacity="0.25" stroke-width="2">
+		<line x1="40" y1="92" x2="640" y2="92" />
+		<line x1="40" y1="168" x2="640" y2="168" />
+		<line x1="40" y1="243" x2="640" y2="243" />
+	</g>
+</svg>
